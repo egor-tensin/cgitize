@@ -27,7 +27,7 @@ jobs:
       - name: Run black
         uses: psf/black@stable
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@v0.8.1
+        uses: zizmorcore/zizmor-action@v0.9.2
 
   test_local:
     runs-on: ubuntu-latest
