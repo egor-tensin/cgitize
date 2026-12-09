@@ -68,6 +68,15 @@ test_basic_verify_commits() {
     fi
 }
 
+test_basic_verify_no_commits() {
+    log "Verifying that there're no commits..."
+
+    if git -C "$test_mirror_dir" log --pretty=tformat:%s ; then
+        fail "There're some commits, which is unexpected"
+        return 1
+    fi
+}
+
 test_basic_verify_last_modified() {
     log 'Verifying last-modified file...'
 

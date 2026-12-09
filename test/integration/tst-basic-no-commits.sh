@@ -1,6 +1,7 @@
 test_run() {
     test_basic_setup
     test_run_cgitize --verbose
+    test_basic_verify_no_commits
     test_basic_verify_no_last_modified
 
     # Add new commits
