@@ -5,8 +5,7 @@
 
 from abc import ABC, abstractmethod
 import os
-
-import tomli
+import tomllib
 
 from cgitize.bitbucket import Bitbucket
 from cgitize.github import GitHub
@@ -257,7 +256,7 @@ class Config:
     def __init__(self, path):
         self.path = os.path.abspath(path)
         with open(self.path, "rb") as f:
-            self.impl = tomli.load(f)
+            self.impl = tomllib.load(f)
         self.main = MainSection(self.impl)
         self.repositories = RepositoriesSection(self.impl.get("repositories", {}))
         self.github = GitHubSection(self.impl.get("github", {}))
