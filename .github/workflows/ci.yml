@@ -119,10 +119,16 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        service: [backend, frontend]
+        service:
+          - backend
+          - frontend
         include:
-          - {service: backend, file: docker/Dockerfile, image: cgitize}
-          - {service: frontend, context: docker/frontend, image: cgitize-frontend}
+          - service: backend
+            file: docker/Dockerfile
+            image: cgitize
+          - service: frontend
+            context: docker/frontend
+            image: cgitize-frontend
     name: Publish / Docker Hub / ${{ matrix.service }}
     steps:
       - name: Checkout
