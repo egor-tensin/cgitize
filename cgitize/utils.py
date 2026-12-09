@@ -51,7 +51,7 @@ def run(*args, capture_output=False, **kwargs):
         args, check=True, stdout=stdout, stderr=stderr, encoding="utf-8", **kwargs
     )
 
-    if result.stdout is not None:
+    if result.stdout is not None and result.stdout:
         if result.stdout[-1] == "\n":
             result.stdout = result.stdout[:-1]
         logging.debug("%s", result.stdout)

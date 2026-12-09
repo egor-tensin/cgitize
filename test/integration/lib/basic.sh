@@ -19,9 +19,6 @@ test_basic_setup() {
     git -C "$test_repo_dir" config user.name 'Test user'
     git -C "$test_repo_dir" config user.email 'test@example.com'
 
-    test_basic_make_commit
-    test_basic_make_commit
-
     cat > "$test_config_path" <<EOF
 output_dir = "$test_output_dir"
 
@@ -31,16 +28,16 @@ clone_url = "$test_repo_dir"
 EOF
 }
 
-_test_commit_counter=0
+_test_basic_commit_counter=0
 
 test_basic_make_commit() {
-    _test_commit_counter=$((_test_commit_counter + 1))
+    _test_basic_commit_counter=$((_test_basic_commit_counter + 1))
 
     local file
-    file="$_test_commit_counter.txt"
-    echo "$_test_commit_counter" > "$test_repo_dir/$file"
+    file="$_test_basic_commit_counter.txt"
+    echo "$_test_basic_commit_counter" > "$test_repo_dir/$file"
 
-    log "Commiting file $file in $test_repo_dir..."
+    log "Committing file $file in $test_repo_dir..."
 
     touch -- "$test_repo_dir/file"
     git -C "$test_repo_dir" add "$file"
@@ -67,6 +64,24 @@ test_basic_verify_commits() {
 
     if [ "$#" -ne 0 ]; then
         fail "Missing commit: $1"
+        return 1
+    fi
+}
+
+test_basic_verify_last_modified() {
+    log 'Verifying last-modified file...'
+
+    if [ ! -s "$test_mirror_dir/info/web/last-modified" ]; then
+        fail "last-modified file either doesn't exist or is empty"
+        return 1
+    fi
+}
+
+test_basic_verify_no_last_modified() {
+    log "Verifying last-modified file doesn't exist..."
+
+    if [ -e "$test_mirror_dir/info/web/last-modified" ]; then
+        fail "last-modified file shouldn't exist, but it does"
         return 1
     fi
 }
