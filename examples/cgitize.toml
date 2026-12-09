@@ -40,12 +40,12 @@ skip = ["repo1", "repo2"]
 public = true
 private = false
 
-[github.organizations.goauthentik]
+[github.organizations.pyinstaller]
 # For GitHub, you can also specify organizations. The settings are similar to
-# those for users. "goauthentik" is a random organization.
-name = "goauthentik"
-dir = "goauthentik-dir"
-skip = ["version", "testing-setups"]
+# those for users. "pyinstaller" is a random organization.
+name = "pyinstaller"
+dir = "pyinstaller-dir"
+skip = ["deploy", "pyinstaller-hooks"]
 
 # Some random repositories hosted on GitHub:
 [github.repositories.lens]

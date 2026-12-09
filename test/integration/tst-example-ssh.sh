@@ -10,8 +10,8 @@ test_run() {
         chromiumembedded/cef \
         graphviz \
         wireguard/wintun \
-        goauthentik-dir/authentik \
-        goauthentik-dir/client-python \
+        pyinstaller-dir/pyinstaller \
+        pyinstaller-dir/hooksample \
         github-dir/public \
         bitbucket-dir/public \
         gitlab-dir/public
@@ -24,8 +24,8 @@ test_run() {
     test_verify_origin lens 'git@github.com:ekmett/lens.git'
     test_verify_origin chromiumembedded/cef 'git@ssh.bitbucket.org:chromiumembedded/cef.git'
     test_verify_origin graphviz 'git@gitlab.com:graphviz/graphviz.git'
-    test_verify_origin goauthentik-dir/authentik 'git@github.com:goauthentik/authentik.git'
-    test_verify_origin goauthentik-dir/client-python 'git@github.com:goauthentik/client-python.git'
+    test_verify_origin pyinstaller-dir/pyinstaller 'git@github.com:pyinstaller/pyinstaller.git'
+    test_verify_origin pyinstaller-dir/hooksample 'git@github.com:pyinstaller/hooksample.git'
 
     test_verify_origin github-dir/public 'git@github.com:cgitize-test/public.git'
     test_verify_origin bitbucket-dir/public 'git@ssh.bitbucket.org:cgitize-test-workspace/public.git'
