@@ -3,7 +3,7 @@
 # Copyright (c) 2021 Egor Tensin <egor@tensin.name>
 # This file is part of the "cgitize" project.
 # For details, see https://github.com/egor-tensin/cgitize
-# Distributed under the MIT License.
+# SPDX-License-Identifier: MIT
 
 set -o errexit -o nounset -o pipefail
 shopt -s inherit_errexit lastpipe
