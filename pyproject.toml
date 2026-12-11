@@ -18,7 +18,7 @@ requires-python = ">=3.11"
 dependencies = [
     "atlassian-python-api >= 4,< 6",
     "PyGithub >= 2,< 3",
-    "python-gitlab >= 6,< 9",
+    "python-gitlab >= 6,< 10",
 ]
 
 classifiers = [
