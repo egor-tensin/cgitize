@@ -1,4 +1,4 @@
-atlassian-python-api==5.0.7
+atlassian-python-api==5.0.8
 beautifulsoup4==4.15.0
 certifi==2026.11.20
 cffi==2.1.1
@@ -16,7 +16,7 @@ python-gitlab==8.6.0
 requests==2.34.2
 requests-oauthlib==2.0.0
 requests-toolbelt==1.0.0
-soupsieve==4.1.4
+soupsieve==4.1.5
 typing_extensions==4.16.0
-urllib3==2.8.0
+urllib3==2.8.1
 wrapt==2.5.2
