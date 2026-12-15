@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add -q --no-cache bash git openssh-client-common openssh-server tini && \
     echo 'root:root' | chpasswd && \
