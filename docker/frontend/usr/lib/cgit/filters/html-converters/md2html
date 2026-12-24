@@ -1,6 +1,7 @@
 #!/usr/bin/env dash
 
 # The <style>sheet has been copied from the upstream script.
+# https://git.zx2c4.com/cgit/blame/filters/html-converters/md2html
 
 cat <<EOF
 <style>
@@ -279,7 +280,7 @@ div#cgit .markdown-body h1 a.toclink, div#cgit .markdown-body h2 a.toclink, div#
     background-color: transparent;
     border: none;
 }
-</style>   
+</style>
 EOF
 
 # Use cmark-gfm, in the vain hope that it will bring the README.md files closer
